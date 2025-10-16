@@ -1,0 +1,400 @@
+/* Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f5f7fa;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/* Sidebar Styles */
+.dashboard-sidebar {
+  width: 250px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #34495e;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sidebar-nav {
+  flex: 1;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  padding: 15px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s;
+}
+
+.sidebar-nav li:hover {
+  background-color: #34495e;
+}
+
+.sidebar-nav li.active {
+  background-color: #3498db;
+}
+
+.sidebar-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #34495e;
+}
+
+.home-link {
+  color: #ecf0f1;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+/* Main Content */
+.dashboard-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dashboard-header {
+  margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Query Panel */
+.query-panel {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.query-tabs {
+  display: flex;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.query-tab {
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #586069;
+  transition: all 0.2s;
+}
+
+.query-tab.active {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+}
+
+.query-input-container {
+  padding: 15px;
+}
+
+.nlq-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.sql-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: monospace;
+  resize: vertical;
+}
+
+.query-actions {
+  padding: 10px 15px;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #f6f8fa;
+}
+
+.run-query-btn {
+  padding: 8px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.run-query-btn:hover {
+  background-color: #2980b9;
+}
+
+.run-query-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+/* Results Panel */
+.results-panel {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.results-panel.empty, .results-panel.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c8d;
+}
+
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Add these styles to your existing Dashboard.css file */
+
+/* Card View Styles */
+.card-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+.data-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.data-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.data-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-label {
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.item-value {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Heatmap Styles */
+.heatmap-container {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.heatmap-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.heatmap-table th {
+  background-color: #f6f8fa;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 500;
+  color: #24292e;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.heatmap-table td {
+  padding: 12px 15px;
+  text-align: right;
+  transition: background-color 0.2s;
+}
+
+.heatmap-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.view-type-selector {
+  padding: 10px 20px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.chart-type-selector {
+  padding: 10px 20px;
+}
+
+.chart-type-dropdown {
+  padding: 8px 12px;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 14px;
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.chart-type-dropdown:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Adjust existing styles */
+.results-tabs {
+  display: flex;
+  /* Remove border-bottom if it exists, as it's now in results-header */
+}
+
+/* SQL Editor Styles */
+.sql-editor-container {
+  position: relative;
+  width: 100%;
+}
+
+.CodeMirror {
+  height: auto;
+  min-height: 120px;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.sql-suggestions {
+  position: absolute;
+  z-index: 10;
+  background-color: white;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-height: 200px;
+  overflow-y: auto;
+  width: 250px;
+  margin-top: 5px;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.suggestion-item:hover, .suggestion-item.selected {
+  background-color: #f6f8fa;
+}
+
+.suggestion-btn {
+  padding: 8px 16px;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.suggestion-btn:hover {
+  background-color: #5a6268;
+}
+
+.suggestion-btn:disabled {
+  background-color: #ced4da;
+  cursor: not-allowed;
+}
